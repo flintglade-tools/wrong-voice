@@ -34,7 +34,7 @@ const SPOKEN = new Set(
 
 const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "CODE", "PRE", "KBD", "SAMP", "VAR", "MATH", "SVG", "IFRAME", "OBJECT", "TEXTAREA", "HEAD", "TITLE", "AUDIO", "VIDEO", "CANVAS"]);
 const INLINE = new Set("A ABBR B BDI BDO CITE DATA DEL DFN EM FONT I INS LABEL MARK Q S SMALL SPAN STRONG SUB SUP TIME U WBR".split(" "));
-const SPOKEN_ATTRIBUTES = ["alt", "aria-label", "placeholder"];
+const SPOKEN_ATTRIBUTES = ["alt", "aria-label", "placeholder", "aria-labelledby"];
 
 const SCRIPTS = [
   ["Latn", /\p{Script=Latin}/u], ["Cyrl", /\p{Script=Cyrillic}/u], ["Arab", /\p{Script=Arabic}/u],
@@ -119,6 +119,13 @@ function mainScript(text) {
 const hidden = (el) => el.hasAttribute?.("hidden") || el.getAttribute?.("aria-hidden") === "true" || /display\s*:\s*none|visibility\s*:\s*hidden/i.test(el.getAttribute?.("style") || "");
 
 /** Every run of text a screen reader would say, in page order, with the language in force there. */
+/** A label kept in hidden text is read in the language of the element it labels. Visible labels are read where they stand. */
+function hiddenLabel(document, element, isHidden) {
+  const ids = element.getAttribute("aria-labelledby");
+  if (!ids) return null;
+  return ids.trim().split(/\s+/).map((id) => document.getElementById(id)).filter((label) => label && isHidden(label)).map((label) => label.textContent).join(" ");
+}
+
 export function textRuns(document, isHidden = hidden) {
   const root = document.documentElement;
   const rootTag = root.getAttribute("lang") ?? "";
@@ -153,7 +160,7 @@ export function textRuns(document, isHidden = hidden) {
       const inline = INLINE.has(name) && !ownName(child.textContent.slice(0, 60)); // a menu's links are separate
       if (!inline) close();
       for (const attribute of SPOKEN_ATTRIBUTES) {
-        const value = child.getAttribute(attribute);
+        const value = attribute === "aria-labelledby" ? hiddenLabel(document, child, isHidden) : child.getAttribute(attribute);
         const letters = value ? countLetters(value) : 0;
         if (letters) runs.push({ text: value.replace(/\s+/g, " ").trim(), tag: childTag, owner: childOwner, element: child, attribute, letters });
       }
@@ -227,6 +234,7 @@ export function selectorFor(element) {
  * report.page   { declared, declaredVoice, voice, share, letters, wrong, missing, title, sample }
  * report.parts  [{ declared, declaredVoice, voice, text, letters, element, attribute, elements }]
  * report.maybe  short passages worth a look, in the same form
+ * report.tagged [{ element, declared, right }], every element with its own lang; right is null when it's too short to tell
  * report.names  languages named in their own words ("Español", "中文") with no lang of their own
  */
 export function check(document, model, { isHidden } = {}) {
@@ -317,5 +325,18 @@ export function check(document, model, { isHidden } = {}) {
   const names = runs
     .filter((run) => run.name && voiceOf(run.name) !== wants(run) && !run.attribute)
     .map((run) => ({ declared: run.tag, voice: voiceOf(run.name), text: run.text, element: run.element }));
-  return { page, parts, maybe, names };
+  return { page, parts, maybe, names, tagged: tagged(runs, used, root) };
+}
+
+/** Every element inside the page with a lang of its own: is its text in that language? null means it's too short to tell. */
+function tagged(runs, wrong, root) {
+  const elements = new Map();
+  runs.forEach((run, i) => {
+    if (run.owner === root || run.declaredVoice === null) return;
+    const seen = elements.get(run.owner) ?? { element: run.owner, declared: run.tag, right: null };
+    if (wrong.has(i)) seen.right = false;
+    else if (seen.right === null && run.sure && run.reading.voice === run.declaredVoice) seen.right = true;
+    elements.set(run.owner, seen);
+  });
+  return [...elements.values()];
 }

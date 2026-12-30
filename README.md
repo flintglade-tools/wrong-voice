@@ -24,7 +24,7 @@ Give it any number of addresses or HTML files, `-` for standard input, or a site
 npx github:flintglade-tools/wrong-voice --sitemap https://example.gov/sitemap.xml --max 200
 ```
 
-`--maybe` adds short passages worth a look. `--json` prints one JSON object per page. The exit code is 0 when nothing is wrong, 1 when something is, and 2 when a page couldn't be read.
+`--maybe` adds short passages worth a look, and tagged phrases too short to tell. `--json` prints one JSON object per page. The exit code is 0 when nothing is wrong, 1 when something is, and 2 when a page couldn't be read.
 
 The command reads the HTML a server sends. For pages built in the browser, use the axe rules or the function below.
 
@@ -66,6 +66,7 @@ const report = check(document, await Xiangliu.fromUrl("/wrong-voice/model/"));
 report.page;  // { declared: "en", voice: "es", wrong: true, … }
 report.parts; // [{ declared: "en", voice: "vi", text: "Để được…", element, … }]
 report.maybe; // short passages worth a look
+report.tagged; // each element with its own lang: right is true, false, or null when it's too short to tell
 report.names; // links such as "Español" with no lang of their own
 ```
 
@@ -74,10 +75,10 @@ In Node, `checkHtml(html)` from `wrong-voice/node` loads the model and parses th
 ## What it can and can't tell
 
 - It knows 284 languages and reports the ones that common screen reader voices speak.
-- It decides from about 30 letters up, or a few letters in another alphabet. Shorter phrases go in the `maybe` list or nowhere.
+- It decides from about 30 letters up, or a few letters in another alphabet. Shorter phrases go in the `maybe` list, or it says they're too short to tell.
 - Dialects and close relatives that share a voice count as one language, so `es-MX` and `es-ES` never clash. Norwegian and Danish, or Spanish and Galician, need a long passage before it calls one wrong.
-- It reads `alt`, `aria-label` and `placeholder`. It skips code, hidden text, lists of names and lorem ipsum.
-- On the [W3C's test cases](https://www.w3.org/WAI/standards-guidelines/act/rules/) for these two rules (27 HTML pages), it raises no false alarm on the 18 that should pass, and catches 2 of the 9 that should fail. The other 7 are single short phrases, and 3 of them land in `maybe`.
+- It reads `alt`, `aria-label`, `placeholder` and hidden labels. It skips code, other hidden text, lists of names and lorem ipsum.
+- On the W3C's test cases for [the page](https://www.w3.org/WAI/standards-guidelines/act/rules/ucwvc8/proposed/) and [parts of it](https://www.w3.org/WAI/standards-guidelines/act/rules/off6ek/proposed/), it raises no false alarm. Of the 9 pages that should fail, it fails 2 and answers "too short to tell" on 7, which hold a phrase or two. `node scripts/act-report.js` makes the report.
 - PDFs keep their language inside the file. It doesn't read them.
 
 Nothing is sent anywhere: the language model is a 4.8 MB file in this package, and it runs on your machine.

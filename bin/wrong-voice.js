@@ -7,7 +7,7 @@ const HELP = `wrong-voice <address or file>...   checks each page's language tag
 
   --sitemap <address>   check the pages a sitemap lists
   --max <n>             stop after this many pages from a sitemap (100)
-  --maybe               also list short passages worth a look
+  --maybe               also list short passages worth a look, or too short to tell
   --json                one JSON object per page
   -                     read HTML from standard input
 
@@ -72,9 +72,10 @@ for (const target of targets) {
   else console.log(`${target}\n  ${page.voice ? `The page is in ${languageName(page.voice)}, as it says.` : "Too little text to tell the page's language. It may be built by JavaScript."}`);
   const list = (items) => items.forEach((part) => console.log(`  ${part.attribute ?? "text"} tagged "${part.declared}", written in ${languageName(part.voice)}: ${quote(part.text)}\n    ${selectorFor(part.element)}  →  lang="${part.voice}"`));
   list(parts);
-  if (withMaybe && report.maybe.length) {
-    console.log("  Worth a look:");
+  if (withMaybe) {
+    if (report.maybe.length) console.log("  Worth a look:");
     list(report.maybe);
+    for (const { element, declared, right } of report.tagged) if (right === null) console.log(`  Too short to tell, tagged "${declared}": ${quote(element.textContent.replace(/\s+/g, " ").trim())}`);
   }
 }
 process.exitCode = code;
