@@ -1,0 +1,1281 @@
+{
+ "model_type": "xiangliu",
+ "version": "1.0.0",
+ "ngram_orders": 4,
+ "buckets": 131072,
+ "dim": 32,
+ "hidden": 512,
+ "temperature_base": 0.9,
+ "temperature_short": 2.5,
+ "languages": [
+  {
+   "code": "abk",
+   "name": "Abkhazian",
+   "iso639_1": "ab"
+  },
+  {
+   "code": "abq",
+   "name": "Abaza"
+  },
+  {
+   "code": "ace",
+   "name": "Achinese"
+  },
+  {
+   "code": "ach",
+   "name": "Acoli"
+  },
+  {
+   "code": "afr",
+   "name": "Afrikaans",
+   "iso639_1": "af"
+  },
+  {
+   "code": "aii",
+   "name": "Assyrian Neo-Aramaic"
+  },
+  {
+   "code": "aka",
+   "name": "Akan",
+   "iso639_1": "ak"
+  },
+  {
+   "code": "als",
+   "name": "Tosk Albanian"
+  },
+  {
+   "code": "alt",
+   "name": "Southern Altai"
+  },
+  {
+   "code": "alz",
+   "name": "Alur"
+  },
+  {
+   "code": "amh",
+   "name": "Amharic",
+   "iso639_1": "am"
+  },
+  {
+   "code": "ang",
+   "name": "Old English"
+  },
+  {
+   "code": "ara",
+   "name": "Arabic",
+   "iso639_1": "ar"
+  },
+  {
+   "code": "arn",
+   "name": "Mapudungun"
+  },
+  {
+   "code": "asm",
+   "name": "Assamese",
+   "iso639_1": "as"
+  },
+  {
+   "code": "ast",
+   "name": "Asturian"
+  },
+  {
+   "code": "ava",
+   "name": "Avaric",
+   "iso639_1": "av"
+  },
+  {
+   "code": "avk",
+   "name": "Kotava"
+  },
+  {
+   "code": "ayr",
+   "name": "Central Aymara"
+  },
+  {
+   "code": "azj",
+   "name": "North Azerbaijani"
+  },
+  {
+   "code": "bak",
+   "name": "Bashkir",
+   "iso639_1": "ba"
+  },
+  {
+   "code": "bal",
+   "name": "Baluchi"
+  },
+  {
+   "code": "bam",
+   "name": "Bambara",
+   "iso639_1": "bm"
+  },
+  {
+   "code": "ban",
+   "name": "Balinese"
+  },
+  {
+   "code": "bas",
+   "name": "Basa"
+  },
+  {
+   "code": "bci",
+   "name": "Baoulé"
+  },
+  {
+   "code": "bel",
+   "name": "Belarusian",
+   "iso639_1": "be"
+  },
+  {
+   "code": "bem",
+   "name": "Bemba"
+  },
+  {
+   "code": "ben",
+   "name": "Bengali",
+   "iso639_1": "bn"
+  },
+  {
+   "code": "bfq",
+   "name": "Badaga"
+  },
+  {
+   "code": "bik",
+   "name": "Bikol"
+  },
+  {
+   "code": "bjn",
+   "name": "Banjar"
+  },
+  {
+   "code": "bod",
+   "name": "Tibetan",
+   "iso639_1": "bo"
+  },
+  {
+   "code": "bre",
+   "name": "Breton",
+   "iso639_1": "br"
+  },
+  {
+   "code": "brh",
+   "name": "Brahui"
+  },
+  {
+   "code": "brx",
+   "name": "Bodo"
+  },
+  {
+   "code": "bua",
+   "name": "Buriat"
+  },
+  {
+   "code": "bug",
+   "name": "Buginese"
+  },
+  {
+   "code": "bul",
+   "name": "Bulgarian",
+   "iso639_1": "bg"
+  },
+  {
+   "code": "bzt",
+   "name": "Brithenig"
+  },
+  {
+   "code": "cat",
+   "name": "Catalan",
+   "iso639_1": "ca"
+  },
+  {
+   "code": "cbk",
+   "name": "Chavacano"
+  },
+  {
+   "code": "ceb",
+   "name": "Cebuano"
+  },
+  {
+   "code": "ces",
+   "name": "Czech",
+   "iso639_1": "cs"
+  },
+  {
+   "code": "cgg",
+   "name": "Chiga"
+  },
+  {
+   "code": "che",
+   "name": "Chechen",
+   "iso639_1": "ce"
+  },
+  {
+   "code": "chk",
+   "name": "Chuukese"
+  },
+  {
+   "code": "chv",
+   "name": "Chuvash",
+   "iso639_1": "cv"
+  },
+  {
+   "code": "ckb",
+   "name": "Central Kurdish"
+  },
+  {
+   "code": "ckt",
+   "name": "Chukot"
+  },
+  {
+   "code": "cmn",
+   "name": "Mandarin Chinese"
+  },
+  {
+   "code": "cnh",
+   "name": "Hakha Chin"
+  },
+  {
+   "code": "cor",
+   "name": "Cornish",
+   "iso639_1": "kw"
+  },
+  {
+   "code": "crh",
+   "name": "Crimean Tatar"
+  },
+  {
+   "code": "csb",
+   "name": "Kashubian"
+  },
+  {
+   "code": "ctg",
+   "name": "Chittagonian"
+  },
+  {
+   "code": "cym",
+   "name": "Welsh",
+   "iso639_1": "cy"
+  },
+  {
+   "code": "dan",
+   "name": "Danish",
+   "iso639_1": "da"
+  },
+  {
+   "code": "dar",
+   "name": "Dargwa"
+  },
+  {
+   "code": "deu",
+   "name": "German",
+   "iso639_1": "de"
+  },
+  {
+   "code": "din",
+   "name": "Dinka"
+  },
+  {
+   "code": "div",
+   "name": "Dhivehi",
+   "iso639_1": "dv"
+  },
+  {
+   "code": "dov",
+   "name": "Dombe"
+  },
+  {
+   "code": "dsb",
+   "name": "Lower Sorbian"
+  },
+  {
+   "code": "dtp",
+   "name": "Kadazan Dusun"
+  },
+  {
+   "code": "dzo",
+   "name": "Dzongkha",
+   "iso639_1": "dz"
+  },
+  {
+   "code": "efi",
+   "name": "Efik"
+  },
+  {
+   "code": "ell",
+   "name": "Modern Greek",
+   "iso639_1": "el"
+  },
+  {
+   "code": "eng",
+   "name": "English",
+   "iso639_1": "en"
+  },
+  {
+   "code": "enm",
+   "name": "Middle English"
+  },
+  {
+   "code": "epo",
+   "name": "Esperanto",
+   "iso639_1": "eo"
+  },
+  {
+   "code": "est",
+   "name": "Estonian",
+   "iso639_1": "et"
+  },
+  {
+   "code": "eus",
+   "name": "Basque",
+   "iso639_1": "eu"
+  },
+  {
+   "code": "ewe",
+   "name": "Ewe",
+   "iso639_1": "ee"
+  },
+  {
+   "code": "fao",
+   "name": "Faroese",
+   "iso639_1": "fo"
+  },
+  {
+   "code": "fas",
+   "name": "Persian",
+   "iso639_1": "fa"
+  },
+  {
+   "code": "fij",
+   "name": "Fijian",
+   "iso639_1": "fj"
+  },
+  {
+   "code": "fin",
+   "name": "Finnish",
+   "iso639_1": "fi"
+  },
+  {
+   "code": "fkv",
+   "name": "Kven Finnish"
+  },
+  {
+   "code": "fon",
+   "name": "Fon"
+  },
+  {
+   "code": "fra",
+   "name": "French",
+   "iso639_1": "fr"
+  },
+  {
+   "code": "frr",
+   "name": "Northern Frisian"
+  },
+  {
+   "code": "fry",
+   "name": "Western Frisian",
+   "iso639_1": "fy"
+  },
+  {
+   "code": "fur",
+   "name": "Friulian"
+  },
+  {
+   "code": "gaa",
+   "name": "Ga"
+  },
+  {
+   "code": "gaz",
+   "name": "West Central Oromo"
+  },
+  {
+   "code": "gcf",
+   "name": "Guadeloupean Creole French"
+  },
+  {
+   "code": "gla",
+   "name": "Scottish Gaelic",
+   "iso639_1": "gd"
+  },
+  {
+   "code": "gle",
+   "name": "Irish",
+   "iso639_1": "ga"
+  },
+  {
+   "code": "glg",
+   "name": "Galician",
+   "iso639_1": "gl"
+  },
+  {
+   "code": "gom",
+   "name": "Goan Konkani"
+  },
+  {
+   "code": "grc",
+   "name": "Ancient Greek"
+  },
+  {
+   "code": "grn",
+   "name": "Guarani",
+   "iso639_1": "gn"
+  },
+  {
+   "code": "guc",
+   "name": "Wayuu"
+  },
+  {
+   "code": "guj",
+   "name": "Gujarati",
+   "iso639_1": "gu"
+  },
+  {
+   "code": "hac",
+   "name": "Gurani"
+  },
+  {
+   "code": "hau",
+   "name": "Hausa",
+   "iso639_1": "ha"
+  },
+  {
+   "code": "heb",
+   "name": "Hebrew",
+   "iso639_1": "he"
+  },
+  {
+   "code": "hin",
+   "name": "Hindi",
+   "iso639_1": "hi"
+  },
+  {
+   "code": "hrv",
+   "name": "Croatian",
+   "iso639_1": "hr"
+  },
+  {
+   "code": "hsb",
+   "name": "Upper Sorbian"
+  },
+  {
+   "code": "hun",
+   "name": "Hungarian",
+   "iso639_1": "hu"
+  },
+  {
+   "code": "hye",
+   "name": "Armenian",
+   "iso639_1": "hy"
+  },
+  {
+   "code": "ibo",
+   "name": "Igbo",
+   "iso639_1": "ig"
+  },
+  {
+   "code": "ido",
+   "name": "Ido",
+   "iso639_1": "io"
+  },
+  {
+   "code": "iku",
+   "name": "Canadian Inuktut",
+   "iso639_1": "iu"
+  },
+  {
+   "code": "ile",
+   "name": "Interlingue",
+   "iso639_1": "ie"
+  },
+  {
+   "code": "ilo",
+   "name": "Iloko"
+  },
+  {
+   "code": "ina",
+   "name": "Interlingua",
+   "iso639_1": "ia"
+  },
+  {
+   "code": "ind",
+   "name": "Indonesian",
+   "iso639_1": "id"
+  },
+  {
+   "code": "isl",
+   "name": "Icelandic",
+   "iso639_1": "is"
+  },
+  {
+   "code": "iso",
+   "name": "Isoko"
+  },
+  {
+   "code": "isv",
+   "name": "Interslavic"
+  },
+  {
+   "code": "ita",
+   "name": "Italian",
+   "iso639_1": "it"
+  },
+  {
+   "code": "jav",
+   "name": "Javanese",
+   "iso639_1": "jv"
+  },
+  {
+   "code": "jbo",
+   "name": "Lojban"
+  },
+  {
+   "code": "jdt",
+   "name": "Judeo-Tat"
+  },
+  {
+   "code": "jpn",
+   "name": "Japanese",
+   "iso639_1": "ja"
+  },
+  {
+   "code": "kab",
+   "name": "Kabyle"
+  },
+  {
+   "code": "kac",
+   "name": "Kachin"
+  },
+  {
+   "code": "kal",
+   "name": "Kalaallisut",
+   "iso639_1": "kl"
+  },
+  {
+   "code": "kan",
+   "name": "Kannada",
+   "iso639_1": "kn"
+  },
+  {
+   "code": "kas",
+   "name": "Kashmiri",
+   "iso639_1": "ks"
+  },
+  {
+   "code": "kat",
+   "name": "Georgian",
+   "iso639_1": "ka"
+  },
+  {
+   "code": "kaz",
+   "name": "Kazakh",
+   "iso639_1": "kk"
+  },
+  {
+   "code": "kbd",
+   "name": "Kabardian"
+  },
+  {
+   "code": "kek",
+   "name": "Kekchí"
+  },
+  {
+   "code": "kha",
+   "name": "Khasi"
+  },
+  {
+   "code": "khk",
+   "name": "Halh Mongolian"
+  },
+  {
+   "code": "khm",
+   "name": "Khmer",
+   "iso639_1": "km"
+  },
+  {
+   "code": "kik",
+   "name": "Kikuyu",
+   "iso639_1": "ki"
+  },
+  {
+   "code": "kin",
+   "name": "Kinyarwanda",
+   "iso639_1": "rw"
+  },
+  {
+   "code": "kir",
+   "name": "Kirghiz",
+   "iso639_1": "ky"
+  },
+  {
+   "code": "kjh",
+   "name": "Khakas"
+  },
+  {
+   "code": "kmr",
+   "name": "Northern Kurdish"
+  },
+  {
+   "code": "knc",
+   "name": "Central Kanuri"
+  },
+  {
+   "code": "kom",
+   "name": "Komi",
+   "iso639_1": "kv"
+  },
+  {
+   "code": "kor",
+   "name": "Korean",
+   "iso639_1": "ko"
+  },
+  {
+   "code": "kri",
+   "name": "Krio"
+  },
+  {
+   "code": "kru",
+   "name": "Kurukh"
+  },
+  {
+   "code": "lad",
+   "name": "Ladino"
+  },
+  {
+   "code": "lao",
+   "name": "Lao",
+   "iso639_1": "lo"
+  },
+  {
+   "code": "lat",
+   "name": "Latin",
+   "iso639_1": "la"
+  },
+  {
+   "code": "lep",
+   "name": "Lepcha"
+  },
+  {
+   "code": "lfn",
+   "name": "Lingua Franca Nova"
+  },
+  {
+   "code": "lif",
+   "name": "Limbu"
+  },
+  {
+   "code": "lij",
+   "name": "Ligurian"
+  },
+  {
+   "code": "lin",
+   "name": "Lingala",
+   "iso639_1": "ln"
+  },
+  {
+   "code": "lit",
+   "name": "Lithuanian",
+   "iso639_1": "lt"
+  },
+  {
+   "code": "ltg",
+   "name": "Latgalian"
+  },
+  {
+   "code": "ltz",
+   "name": "Luxembourgish",
+   "iso639_1": "lb"
+  },
+  {
+   "code": "lua",
+   "name": "Luba-Lulua"
+  },
+  {
+   "code": "lug",
+   "name": "Ganda",
+   "iso639_1": "lg"
+  },
+  {
+   "code": "luo",
+   "name": "Luo"
+  },
+  {
+   "code": "lus",
+   "name": "Lushai"
+  },
+  {
+   "code": "lvs",
+   "name": "Standard Latvian"
+  },
+  {
+   "code": "mag",
+   "name": "Magahi"
+  },
+  {
+   "code": "mah",
+   "name": "Marshallese",
+   "iso639_1": "mh"
+  },
+  {
+   "code": "mal",
+   "name": "Malayalam",
+   "iso639_1": "ml"
+  },
+  {
+   "code": "mam",
+   "name": "Mam"
+  },
+  {
+   "code": "mar",
+   "name": "Marathi",
+   "iso639_1": "mr"
+  },
+  {
+   "code": "mdf",
+   "name": "Moksha"
+  },
+  {
+   "code": "mfe",
+   "name": "Morisyen"
+  },
+  {
+   "code": "mhr",
+   "name": "Eastern Mari"
+  },
+  {
+   "code": "min",
+   "name": "Minangkabau"
+  },
+  {
+   "code": "mkd",
+   "name": "Macedonian",
+   "iso639_1": "mk"
+  },
+  {
+   "code": "mlt",
+   "name": "Maltese",
+   "iso639_1": "mt"
+  },
+  {
+   "code": "mni",
+   "name": "Manipuri"
+  },
+  {
+   "code": "mos",
+   "name": "Mossi"
+  },
+  {
+   "code": "mri",
+   "name": "Maori",
+   "iso639_1": "mi"
+  },
+  {
+   "code": "mrj",
+   "name": "Western Mari"
+  },
+  {
+   "code": "mtr",
+   "name": "Mewari"
+  },
+  {
+   "code": "mus",
+   "name": "Creek"
+  },
+  {
+   "code": "mwr",
+   "name": "Marwari"
+  },
+  {
+   "code": "mya",
+   "name": "Burmese",
+   "iso639_1": "my"
+  },
+  {
+   "code": "myv",
+   "name": "Erzya"
+  },
+  {
+   "code": "nan",
+   "name": "Min Nan Chinese"
+  },
+  {
+   "code": "nav",
+   "name": "Navajo",
+   "iso639_1": "nv"
+  },
+  {
+   "code": "nds",
+   "name": "Low German"
+  },
+  {
+   "code": "new",
+   "name": "Nepal Bhasa"
+  },
+  {
+   "code": "nhe",
+   "name": "Eastern Huasteca Nahuatl"
+  },
+  {
+   "code": "nld",
+   "name": "Dutch",
+   "iso639_1": "nl"
+  },
+  {
+   "code": "nno",
+   "name": "Norwegian Nynorsk",
+   "iso639_1": "nn"
+  },
+  {
+   "code": "nob",
+   "name": "Norwegian Bokmål",
+   "iso639_1": "nb"
+  },
+  {
+   "code": "nov",
+   "name": "Novial"
+  },
+  {
+   "code": "npi",
+   "name": "Nepali"
+  },
+  {
+   "code": "nqo",
+   "name": "N'Ko"
+  },
+  {
+   "code": "nso",
+   "name": "Pedi"
+  },
+  {
+   "code": "nst",
+   "name": "Tase Naga"
+  },
+  {
+   "code": "nus",
+   "name": "Nuer"
+  },
+  {
+   "code": "nya",
+   "name": "Chichewa",
+   "iso639_1": "ny"
+  },
+  {
+   "code": "oci",
+   "name": "Occitan",
+   "iso639_1": "oc"
+  },
+  {
+   "code": "orv",
+   "name": "Old Russian"
+  },
+  {
+   "code": "ory",
+   "name": "Odia"
+  },
+  {
+   "code": "oss",
+   "name": "Iron Ossetic",
+   "iso639_1": "os"
+  },
+  {
+   "code": "pag",
+   "name": "Pangasinan"
+  },
+  {
+   "code": "pan",
+   "name": "Panjabi",
+   "iso639_1": "pa"
+  },
+  {
+   "code": "pap",
+   "name": "Papiamento"
+  },
+  {
+   "code": "pau",
+   "name": "Palauan"
+  },
+  {
+   "code": "pbt",
+   "name": "Southern Pashto"
+  },
+  {
+   "code": "plt",
+   "name": "Plateau Malagasy"
+  },
+  {
+   "code": "pnb",
+   "name": "Western Panjabi"
+  },
+  {
+   "code": "pol",
+   "name": "Polish",
+   "iso639_1": "pl"
+  },
+  {
+   "code": "por",
+   "name": "Portuguese",
+   "iso639_1": "pt"
+  },
+  {
+   "code": "prg",
+   "name": "Prussian"
+  },
+  {
+   "code": "quc",
+   "name": "K'iche'"
+  },
+  {
+   "code": "quy",
+   "name": "Ayacucho Quechua"
+  },
+  {
+   "code": "rif",
+   "name": "Tarifit"
+  },
+  {
+   "code": "roh",
+   "name": "Romansh",
+   "iso639_1": "rm"
+  },
+  {
+   "code": "ron",
+   "name": "Romanian",
+   "iso639_1": "ro"
+  },
+  {
+   "code": "run",
+   "name": "Rundi",
+   "iso639_1": "rn"
+  },
+  {
+   "code": "rus",
+   "name": "Russian",
+   "iso639_1": "ru"
+  },
+  {
+   "code": "sag",
+   "name": "Sango",
+   "iso639_1": "sg"
+  },
+  {
+   "code": "sah",
+   "name": "Yakut"
+  },
+  {
+   "code": "san",
+   "name": "Sanskrit",
+   "iso639_1": "sa"
+  },
+  {
+   "code": "sat",
+   "name": "Santali"
+  },
+  {
+   "code": "scn",
+   "name": "Sicilian"
+  },
+  {
+   "code": "sdh",
+   "name": "Southern Kurdish"
+  },
+  {
+   "code": "shi",
+   "name": "Tachelhit"
+  },
+  {
+   "code": "shn",
+   "name": "Shan"
+  },
+  {
+   "code": "sin",
+   "name": "Sinhala",
+   "iso639_1": "si"
+  },
+  {
+   "code": "skr",
+   "name": "Saraiki"
+  },
+  {
+   "code": "slk",
+   "name": "Slovak",
+   "iso639_1": "sk"
+  },
+  {
+   "code": "slv",
+   "name": "Slovenian",
+   "iso639_1": "sl"
+  },
+  {
+   "code": "sme",
+   "name": "Northern Sami",
+   "iso639_1": "se"
+  },
+  {
+   "code": "sna",
+   "name": "Shona",
+   "iso639_1": "sn"
+  },
+  {
+   "code": "som",
+   "name": "Somali",
+   "iso639_1": "so"
+  },
+  {
+   "code": "sot",
+   "name": "Southern Sotho",
+   "iso639_1": "st"
+  },
+  {
+   "code": "spa",
+   "name": "Spanish",
+   "iso639_1": "es"
+  },
+  {
+   "code": "srd",
+   "name": "Sardinian",
+   "iso639_1": "sc"
+  },
+  {
+   "code": "srp",
+   "name": "Serbian",
+   "iso639_1": "sr"
+  },
+  {
+   "code": "ssw",
+   "name": "Swati",
+   "iso639_1": "ss"
+  },
+  {
+   "code": "sun",
+   "name": "Sundanese",
+   "iso639_1": "su"
+  },
+  {
+   "code": "swe",
+   "name": "Swedish",
+   "iso639_1": "sv"
+  },
+  {
+   "code": "swg",
+   "name": "Swabian"
+  },
+  {
+   "code": "swh",
+   "name": "Swahili"
+  },
+  {
+   "code": "szl",
+   "name": "Silesian"
+  },
+  {
+   "code": "tah",
+   "name": "Tahitian",
+   "iso639_1": "ty"
+  },
+  {
+   "code": "tam",
+   "name": "Tamil",
+   "iso639_1": "ta"
+  },
+  {
+   "code": "tat",
+   "name": "Tatar",
+   "iso639_1": "tt"
+  },
+  {
+   "code": "tcy",
+   "name": "Tulu"
+  },
+  {
+   "code": "tel",
+   "name": "Telugu",
+   "iso639_1": "te"
+  },
+  {
+   "code": "tet",
+   "name": "Tetum"
+  },
+  {
+   "code": "tgl",
+   "name": "Tagalog",
+   "iso639_1": "tl"
+  },
+  {
+   "code": "tha",
+   "name": "Thai",
+   "iso639_1": "th"
+  },
+  {
+   "code": "tig",
+   "name": "Tigre"
+  },
+  {
+   "code": "tir",
+   "name": "Tigrinya",
+   "iso639_1": "ti"
+  },
+  {
+   "code": "tiv",
+   "name": "Tiv"
+  },
+  {
+   "code": "tlh",
+   "name": "Klingon"
+  },
+  {
+   "code": "tok",
+   "name": "Toki Pona"
+  },
+  {
+   "code": "ton",
+   "name": "Tonga",
+   "iso639_1": "to"
+  },
+  {
+   "code": "tpi",
+   "name": "Tok Pisin"
+  },
+  {
+   "code": "trp",
+   "name": "Kok Borok"
+  },
+  {
+   "code": "tsn",
+   "name": "Tswana",
+   "iso639_1": "tn"
+  },
+  {
+   "code": "tso",
+   "name": "Tsonga",
+   "iso639_1": "ts"
+  },
+  {
+   "code": "ttq",
+   "name": "Tawallammat Tamajaq"
+  },
+  {
+   "code": "tuk",
+   "name": "Turkmen",
+   "iso639_1": "tk"
+  },
+  {
+   "code": "tum",
+   "name": "Tumbuka"
+  },
+  {
+   "code": "tur",
+   "name": "Turkish",
+   "iso639_1": "tr"
+  },
+  {
+   "code": "tyv",
+   "name": "Tuvinian"
+  },
+  {
+   "code": "udm",
+   "name": "Udmurt"
+  },
+  {
+   "code": "uig",
+   "name": "Uighur",
+   "iso639_1": "ug"
+  },
+  {
+   "code": "ukr",
+   "name": "Ukrainian",
+   "iso639_1": "uk"
+  },
+  {
+   "code": "unr",
+   "name": "Mundari"
+  },
+  {
+   "code": "urd",
+   "name": "Urdu",
+   "iso639_1": "ur"
+  },
+  {
+   "code": "uzn",
+   "name": "Northern Uzbek"
+  },
+  {
+   "code": "vec",
+   "name": "Venetian"
+  },
+  {
+   "code": "ven",
+   "name": "Venda",
+   "iso639_1": "ve"
+  },
+  {
+   "code": "vie",
+   "name": "Vietnamese",
+   "iso639_1": "vi"
+  },
+  {
+   "code": "vol",
+   "name": "Volapük",
+   "iso639_1": "vo"
+  },
+  {
+   "code": "vot",
+   "name": "Votic"
+  },
+  {
+   "code": "war",
+   "name": "Waray"
+  },
+  {
+   "code": "wol",
+   "name": "Wolof",
+   "iso639_1": "wo"
+  },
+  {
+   "code": "xal",
+   "name": "Kalmyk"
+  },
+  {
+   "code": "xho",
+   "name": "Xhosa",
+   "iso639_1": "xh"
+  },
+  {
+   "code": "xnr",
+   "name": "Kangri"
+  },
+  {
+   "code": "ydd",
+   "name": "Eastern Yiddish"
+  },
+  {
+   "code": "yor",
+   "name": "Yoruba",
+   "iso639_1": "yo"
+  },
+  {
+   "code": "yua",
+   "name": "Yucateco"
+  },
+  {
+   "code": "yue",
+   "name": "Yue Chinese"
+  },
+  {
+   "code": "zap",
+   "name": "Zapotec"
+  },
+  {
+   "code": "zgh",
+   "name": "Standard Moroccan Tamazight"
+  },
+  {
+   "code": "zsm",
+   "name": "Standard Malay"
+  },
+  {
+   "code": "zul",
+   "name": "Zulu",
+   "iso639_1": "zu"
+  }
+ ],
+ "embedding_scale": 0.021831091933363064
+}

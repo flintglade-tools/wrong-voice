@@ -1,0 +1,30 @@
+name: Wrong Voice
+description: Finds web pages whose language tags don't match their words, so screen readers use the right voice
+branding: { icon: volume-2, color: green }
+inputs:
+  pages:
+    description: Addresses or HTML files, separated by spaces or new lines
+    default: ""
+  sitemap:
+    description: Address of a sitemap to check instead, or as well
+    default: ""
+  max:
+    description: Most pages to take from the sitemap
+    default: "100"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with: { node-version: 22 }
+    - shell: bash
+      run: npm ci --omit=dev --no-audit --no-fund --prefix "$GITHUB_ACTION_PATH"
+    - shell: bash
+      env:
+        PAGES: ${{ inputs.pages }}
+        SITEMAP: ${{ inputs.sitemap }}
+        MAX: ${{ inputs.max }}
+      run: |
+        set -f
+        args=($PAGES)
+        [ -n "$SITEMAP" ] && args+=(--sitemap "$SITEMAP" --max "$MAX")
+        node "$GITHUB_ACTION_PATH/bin/wrong-voice.js" "${args[@]}"

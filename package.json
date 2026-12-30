@@ -1,0 +1,46 @@
+{
+  "name": "wrong-voice",
+  "version": "0.1.0",
+  "description": "Finds text on a web page that a screen reader will read in the wrong language's voice",
+  "type": "module",
+  "main": "src/wrong-voice.js",
+  "exports": {
+    ".": "./src/wrong-voice.js",
+    "./axe": "./src/axe.js",
+    "./xiangliu": "./src/xiangliu.js",
+    "./node": "./src/node.js"
+  },
+  "bin": {
+    "wrong-voice": "bin/wrong-voice.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "author": "Draconitic Labs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flintglade-tools/wrong-voice.git"
+  },
+  "homepage": "https://flintglade.com/wrong-voice/",
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "screen-reader",
+    "lang",
+    "language-detection",
+    "axe-core"
+  ],
+  "files": [
+    "src",
+    "bin",
+    "model"
+  ],
+  "dependencies": {
+    "linkedom": "^0.18.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
