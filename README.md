@@ -11,7 +11,7 @@ Hear it, or check a page without installing anything: <https://flintglade.com/wr
 Needs Node.js 20 or later. npm 12 asks for `--allow-git=all` before it runs anything from GitHub; older versions don't need it.
 
 ```console
-$ npx --allow-git=all github:flintglade-tools/wrong-voice https://example.gov/espanol
+$ npx --allow-git=all github:flintglade-tools/wrong-voice#v0.1.0 https://example.gov/espanol
 https://example.gov/espanol
   The page is in Spanish and says lang="en". Use <html lang="es">.
   text tagged "en", written in Vietnamese: "Để được trợ giúp, vui lòng gọi số điện thoại này."
@@ -21,7 +21,7 @@ https://example.gov/espanol
 Give it any number of addresses or HTML files, `-` for standard input, or a site's list of pages:
 
 ```sh
-npx --allow-git=all github:flintglade-tools/wrong-voice --sitemap https://example.gov/sitemap.xml --max 200
+npx --allow-git=all github:flintglade-tools/wrong-voice#v0.1.0 --sitemap https://example.gov/sitemap.xml --max 200
 ```
 
 `--maybe` adds short passages worth a look, and tagged phrases too short to tell. `--json` prints one JSON object per page. The exit code is 0 when nothing is wrong, 1 when something is, and 2 when a page couldn't be read.
@@ -31,7 +31,7 @@ The command reads the HTML a server sends. For pages built in the browser, use t
 ## In GitHub Actions
 
 ```yaml
-- uses: flintglade-tools/wrong-voice@v0
+- uses: flintglade-tools/wrong-voice@v0.1.0
   with:
     pages: |
       https://example.gov/
